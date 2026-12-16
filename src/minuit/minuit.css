@@ -1,0 +1,156 @@
+.mn {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr clamp(310px, 28vw, 430px);
+  grid-template-rows: auto 1fr auto;
+  background: #0a1019;
+  color: #f8eaca;
+  font:
+    16px/1.5 "IBM Plex Sans",
+    sans-serif;
+}
+.mn header,
+.mn nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 2vw;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mn header {
+  grid-column: 1/-1;
+  border-bottom: 1px solid #36434a;
+}
+.mn a {
+  color: #c3dfdc;
+}
+.mn header b,
+.mn small,
+.mn strong,
+.mn input,
+.mn-crt {
+  font-family: "IBM Plex Mono", monospace;
+  white-space: pre-line;
+}
+.mn header b {
+  letter-spacing: 0.14em;
+  color: #ffbe72;
+}
+.mn-room {
+  position: relative;
+  min-width: 0;
+  min-height: 58svh;
+}
+.mn-room > div {
+  position: absolute !important;
+  inset: 0;
+}
+.mn aside {
+  grid-area: 2/2/4/3;
+  background: linear-gradient(140deg, #1c3038, #0e181f);
+  padding: clamp(16px, 2.4vw, 36px);
+  border-left: 1px solid #394349;
+}
+.mn nav {
+  grid-row: 3;
+  justify-content: center;
+}
+.mn button,
+.mn input {
+  min-height: 42px;
+  padding: 8px 13px;
+  border-radius: 4px;
+  background: #1f3038;
+  color: #f4e3bf;
+  border: 1px solid #59605e;
+  font-weight: 500;
+}
+.mn button[aria-pressed="true"],
+.mn button:hover,
+.mn .mn-primary {
+  background: #ffcb88;
+  color: #241a16;
+}
+.mn aside button {
+  margin: 4px 5px 4px 0;
+}
+.mn section {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #516061;
+  margin-bottom: 16px;
+}
+.mn h1 {
+  font:
+    normal clamp(32px, 3vw, 52px)/1.1 Georgia,
+    serif;
+  margin: 14px 0;
+}
+.mn small,
+.mn strong {
+  color: #fac17a;
+}
+.mn strong {
+  display: block;
+  font-size: 30px;
+  letter-spacing: 0.12em;
+}
+.mn input,
+.mn-crt {
+  background: #071716;
+  color: #acffd1;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.mn-crt {
+  padding: 10px;
+  font-size: 14px;
+}
+.mn input {
+  letter-spacing: 0.3em;
+  text-align: center;
+  font-size: 22px;
+}
+.mn-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.mn .mn-primary {
+  width: 100%;
+}
+.mn footer {
+  font-size: 12px;
+  color: #b1bfbd;
+  margin-top: 24px;
+}
+@media (max-width: 850px) {
+  .mn {
+    display: block;
+  }
+  .mn header,
+  .mn nav {
+    font-size: 13px;
+    padding: 7px;
+    gap: 3px;
+  }
+  .mn header b {
+    letter-spacing: 0.05em;
+  }
+  .mn-room {
+    min-height: 0;
+    height: clamp(240px, 38svh, 440px);
+  }
+  .mn nav button,
+  .mn header button {
+    padding: 7px;
+  }
+  .mn aside {
+    border: 0;
+  }
+  .mn h1 {
+    margin: 6px 0;
+  }
+  .mn p {
+    margin: 8px 0;
+  }
+}

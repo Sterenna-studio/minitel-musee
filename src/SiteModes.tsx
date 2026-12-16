@@ -9,6 +9,7 @@ import { t, useLang } from "./i18n";
 // the page. The mode is in the address (?mode=3d) so it survives a reload and
 // can be shared ; the world's code only loads when the mode is chosen.
 
+const Minuit = lazy(() => import("./minuit/Minuit"));
 const WorldApp = lazy(() => import("./world/WorldApp").then((module) => ({ default: module.WorldApp })));
 
 export function SiteModes() {
@@ -25,6 +26,9 @@ export function SiteModes() {
     window.scrollTo(0, 0);
     setMode(next);
   }, []);
+  if (new URLSearchParams(location.search).get("mode") === "minuit") {
+    return <Suspense fallback={<p role="status">{t("site.loading3d")}</p>}><Minuit /></Suspense>;
+  }
   if (mode === "simple") return <App onMode3d={() => choose("3d")} />;
   return (
     <Suspense fallback={<p className="mode-loading" role="status">{t("site.loading3d")}</p>}>
