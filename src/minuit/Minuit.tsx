@@ -57,6 +57,7 @@ export default function Minuit() {
   const lang = useLang();
   const t = (fr: string, en: string) => (lang === "fr" ? fr : en);
   const [game, setGame] = useState(resume);
+  const [lean, setLean] = useState(0);
   const [place, setPlace] = useState<Place>("desk");
   const [input, type] = useState("");
   const [error, warn] = useState("");
@@ -78,7 +79,7 @@ export default function Minuit() {
     }
   }, [game]);
   const { lit, drawer, tape, called, played, reverse, online, minutes, end } = game;
-  const hour = pad(Math.floor(minutes / 60)) + ":" + pad(minutes % 60);
+  const hour = end === "home" ? "08:40" : pad(Math.floor(minutes / 60)) + ":" + pad(minutes % 60);
   const midnight = minutes === 0;
   const linked = game.grid === 511;
   const ready = online && linked && midnight;
@@ -109,6 +110,7 @@ export default function Minuit() {
   function go(p: Place) {
     if (p === place) return;
     if (end) return;
+    setLean(0);
     setPlace(p);
     type("");
     warn("");
@@ -158,6 +160,7 @@ export default function Minuit() {
     t("Magnéto", "Recorder"),
     t("Pendule", "Clock"),
     "Minitel",
+    t("Fenêtre", "Window"),
   ];
   const code = reverse ? "2   4   9   1" : "1   9   4   2";
   const lines = end
@@ -235,6 +238,27 @@ export default function Minuit() {
     </form>
   );
   const panels = {
+    window: (
+      <>
+        <p>
+          {t(
+            "Sur la vitre, quelqu’un a tracé une date dans la buée. Le 31 décembre 1984, à 23 h 47. Dix ans jour pour jour.",
+            "A date appears in the mist on the glass. 31 December 1984, 23:47. Exactly ten years ago.",
+          )}
+        </p>
+        <p>
+          {t(
+            "Papa disait toujours que le standard lisait l’heure à l’envers. Les minutes d’abord.",
+            "Dad always said the switchboard read time backwards. Minutes first.",
+          )}
+        </p>
+        {[-1, 0, 1].map((n, i) => (
+          <button key={n} aria-pressed={lean === n} onClick={() => setLean(n)}>
+            {[t("Gauche", "Left"), t("Centre", "Centre"), t("Droite", "Right")][i]}
+          </button>
+        ))}
+      </>
+    ),
     desk: (
       <>
         <p>
@@ -420,7 +444,14 @@ export default function Minuit() {
           camera={{ position: [1.6, 4.2, 9.1], fov: 43 }}
           fallback={<p>{t("Vue 3D indisponible. Utilisez les commandes.", "3D unavailable. Use the controls.")}</p>}
         >
-          <Office dawn={end === "home"} {...{ place, go, lit, hour, lines }} open={drawer} loaded={tape} press={key} />
+          <Office
+            lean={lean}
+            dawn={end === "home"}
+            {...{ place: end ? "window" : place, go, lit, hour, lines }}
+            open={drawer}
+            loaded={tape}
+            press={key}
+          />
         </Canvas>
       </div>
       <nav aria-label={t("Objets", "Objects")}>

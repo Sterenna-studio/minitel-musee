@@ -1,17 +1,23 @@
-import { useEffect, useMemo, useRef } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
-import { CanvasTexture, SRGBColorSpace, Vector3, type Group } from "three";
+import night from "./paris-nuit.webp";
+import morning from "./paris-aube.webp";
+import { Suspense, useEffect, useMemo, useRef } from "react";
+import { useFrame, useLoader, useThree } from "@react-three/fiber";
+import { CanvasTexture, TextureLoader, type Mesh, SRGBColorSpace, Vector3, type Group } from "three";
 import { Minitel } from "../minitel/Minitel";
 import { findEntry } from "../demo/catalog";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import type { Vec3 } from "../minitel/types";
 
-export const places = ["desk", "lamp", "drawer", "phone", "tape", "clock", "terminal"] as const;
+export const places = ["desk", "lamp", "drawer", "phone", "tape", "clock", "terminal", "window"] as const;
 export type Place = (typeof places)[number];
 const views: Record<Place, [Vec3, Vec3]> = {
+  window: [
+    [0, 3.55, 2.4],
+    [0, 3.48, -4],
+  ],
   desk: [
     [1.6, 4.2, 9.1],
-    [0, 1.05, 0],
+    [0, 1.32, 0],
   ],
   lamp: [
     [-3.4, 3.8, 3],
@@ -38,11 +44,11 @@ const views: Record<Place, [Vec3, Vec3]> = {
     [0, 1.12, 0.7],
   ],
 };
-function Camera({ place }: { place: Place }) {
+function Camera({ place, lean }: { place: Place; lean: number }) {
   const { camera, size, invalidate } = useThree();
   const reduced = useReducedMotion();
   const aim = useRef(new Vector3(0, 1, 0));
-  useEffect(() => invalidate(), [invalidate, place]);
+  useEffect(() => invalidate(), [invalidate, place, lean]);
   useFrame((_, dt) => {
     const [eye, target] = views[place];
     const center = new Vector3(...target);
@@ -50,6 +56,7 @@ function Camera({ place }: { place: Place }) {
       .sub(center)
       .multiplyScalar(Math.max(1, ((place === "desk" ? 1.5 : 0.85) * size.height) / size.width))
       .add(center);
+    if (place === "window") dest.x += lean * 1.65;
     const factor = reduced ? 1 : 1 - Math.exp(-7 * Math.min(dt, 0.1));
     camera.position.lerp(dest, factor);
     aim.current.lerp(center, factor);
@@ -99,36 +106,48 @@ function texture(draw: (c: CanvasRenderingContext2D) => void) {
   map.colorSpace = SRGBColorSpace;
   return map;
 }
-function city(c: CanvasRenderingContext2D, dawn: boolean) {
-  const sky = c.createLinearGradient(0, 0, 0, 512);
-  sky.addColorStop(0, dawn ? "#b86258" : "#08132f");
-  sky.addColorStop(1, dawn ? "#ffdfa1" : "#608eaf");
-  c.fillStyle = sky;
-  c.fillRect(0, 0, 1024, 512);
-  c.fillStyle = "#ffedba";
-  c.beginPath();
-  c.arc(675, 164, 36, 0, 7);
-  c.fill();
-  for (let i = 0; i < 19; i++) {
-    const y = 215 + ((i * 137) % 169);
-    c.fillStyle = "#101e36";
-    c.fillRect(i * 56, y, 56, 320);
-    c.fillRect(i * 56 + 8, y - 18, 8, 24);
-    for (let j = 0; j < 20; j++) {
-      c.fillStyle = (j * 31 + i * 47) % 7 < 2 ? "#e6ae64" : "#1c344b";
-      c.fillRect(i * 56 + 8 + 22 * (j % 2), y + 9 + 22 * Math.floor(j / 2), 12, 13);
-    }
-  }
-  if (dawn) return;
-  c.strokeStyle = "#b6e0ff44";
-  for (let i = 0; i < 500; i++) {
-    const x = (i * 157) % 1024,
-      y = (i * i * 71) % 509;
+function Paris({ dawn }: { dawn: boolean }) {
+  const map = useLoader(TextureLoader, dawn ? morning : night);
+  const city = useRef<Mesh>(null);
+  // Keep the edge of the backdrop outside the opening even at oblique angles.
+  useFrame(({ camera }) => {
+    if (!city.current) return;
+    const k = 5 / (camera.position.z + 4);
+    const w = Math.max(13, 9 * (1 + k));
+    city.current.scale.set(w, w / 1.5, 1);
+    city.current.position.set(-camera.position.x * k * 0.22, 3.2 + (3.5 - camera.position.y) * k * 0.65, -9);
+  });
+  return (
+    <mesh ref={city} position={[0, 3.2, -9]}>
+      <planeGeometry />
+      <meshBasicMaterial map={map} map-colorSpace={SRGBColorSpace} toneMapped={false} />
+    </mesh>
+  );
+}
+function glass(c: CanvasRenderingContext2D) {
+  for (let i = 1; i < 440; i++) {
+    const x = (i * 127.31) % 1024,
+      y = (i * i * 83.97) % 512,
+      r = 0.55 + (i % 11) ** 2 * 0.022;
+    c.fillStyle = "#09183055";
     c.beginPath();
-    c.moveTo(x, y);
-    c.lineTo(x - 3, y + 5 + (i % 16));
-    c.stroke();
+    c.ellipse(x, y, r, r * 1.35, 0, 0, 7);
+    c.fill();
+    c.fillStyle = "#e0f6ff99";
+    c.beginPath();
+    c.arc(x - r * 0.28, y - r * 0.46, r * 0.36, 0, 7);
+    c.fill();
   }
+  c.save();
+  c.translate(300, 340);
+  c.rotate(-0.07);
+  c.font = "italic 32px Georgia";
+  c.shadowBlur = 6;
+  c.shadowColor = "#000";
+  c.fillStyle = "#efffffaa";
+  c.fillText("31 · XII · 84", 0, 0);
+  c.fillText("23 : 47", 32, 38);
+  c.restore();
 }
 function wood(c: CanvasRenderingContext2D) {
   c.fillStyle = "#955335";
@@ -167,6 +186,7 @@ function Rain() {
   );
 }
 type Props = {
+  lean: number;
   dawn: boolean;
   place: Place;
   go: (p: Place) => void;
@@ -177,11 +197,11 @@ type Props = {
   lines: string[];
   press: (k: string) => void;
 };
-export function Office({ dawn, place, go, lit, open, loaded, hour, lines, press }: Props) {
+export function Office({ lean, dawn, place, go, lit, open, loaded, hour, lines, press }: Props) {
   const terminal = findEntry("minitel-1");
   const [windowMap, grain, keys] = useMemo(
     () => [
-      texture((c) => city(c, dawn)),
+      texture(glass),
       texture(wood),
       texture((c) => {
         c.fillStyle = "#ece0bb";
@@ -198,7 +218,7 @@ export function Office({ dawn, place, go, lit, open, loaded, hour, lines, press 
         }
       }),
     ],
-    [dawn],
+    [],
   );
   useEffect(
     () => () => {
@@ -234,21 +254,39 @@ export function Office({ dawn, place, go, lit, open, loaded, hour, lines, press 
   });
   return (
     <>
-      <Camera place={place} />
+      <Camera place={place} lean={lean} />
       <color attach="background" args={["#090f1d"]} />
       <hemisphereLight args={["#a0c9ff", "#704936", 1.3]} />
       <pointLight position={[-3.45, 1.68, 0.22]} color="#ffb24c" intensity={lit ? 17 : 1} />
       <pointLight position={[1.3, 3.4, 3.5]} intensity={19} color="#ffe1aa" />
       <pointLight position={[0, 3, -3]} intensity={dawn ? 70 : 27} color={dawn ? "#ffbf6b" : "#5795ff"} />
-      <Box at={[0, 2, -4.1]} size={[42, 25, 0.2]} color="#27434a" />
-      <Box at={[0, 3.5, -3.94]} size={[6, 4.7, 0.08]} color="white" map={windowMap} light />
-      {!dawn && <Rain />}
-      {[-3, 0, 3].map((x) => (
-        <Box key={x} at={[x, 3.5, -3.78]} size={[0.13, 4.85, 0.22]} color={ink} />
+      {/* A real opening, with separate street, balcony and glass planes. */}
+      {[-1, 1].map((side) => (
+        <Box key={side} at={[side * 13, 3.5, -4.12]} size={[20, 28, 0.32]} color="#27434a" />
       ))}
-      {[1.1, 4.55, 5.9].map((y) => (
-        <Box key={y} at={[0, y, -3.76]} size={[6.3, 0.14, 0.24]} color={ink} />
+      <Box at={[0, -4.9, -4.12]} size={[6, 12, 0.32]} color="#27434a" />
+      <Box at={[0, 11.9, -4.12]} size={[6, 12, 0.32]} color="#27434a" />
+      <Suspense fallback={null}>
+        <Paris dawn={dawn} />
+      </Suspense>
+      <Box at={[0, 1.66, -5.3]} size={[14, 0.075, 0.11]} color="#121824" />
+      {range(25).map((i) => (
+        <Box key={i} at={[(i - 12) * 0.48, 0.65, -5.3]} size={[0.035, 2, 0.035]} color="#121824" />
       ))}
+      <Box at={[0, 1.06, -3.78]} size={[6.65, 0.16, 0.82]} color="#594032" />
+      <group {...pick("window")}>
+        <mesh position={[0, 3.5, -3.89]}>
+          <planeGeometry args={[6, 4.8]} />
+          <meshBasicMaterial transparent depthWrite={false} opacity={dawn ? 0 : 0.93} map={windowMap} />
+        </mesh>
+        {!dawn && <Rain />}
+        {[-3, 0, 3].map((x) => (
+          <Box key={x} at={[x, 3.5, -3.78]} size={[0.13, 4.85, 0.22]} color={ink} />
+        ))}
+        {[1.1, 5.25, 5.9].map((y) => (
+          <Box key={y} at={[0, y, -3.76]} size={[6.3, 0.14, 0.24]} color={ink} />
+        ))}
+      </group>
       <Box at={[0, -0.2, 2.31]} size={[10, 0.033, 0.02]} color={brass} />
       <Box at={[0, -0.12, 0]} size={[10, 0.24, 4.6]} color="white" map={grain} />
       {[-3.3, 3.3].map((x) => (

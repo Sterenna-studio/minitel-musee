@@ -5,6 +5,12 @@ test("3615 MINUIT · deux fins et retour au musée", async ({ page }) => {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/?mode=minuit&lang=fr");
   const click = (name: string) => page.getByRole("button", { name, exact: true }).click();
+  await click("Fenêtre");
+  await expect(page.locator("section")).toContainText("31 décembre 1984");
+  for (const side of ["Gauche", "Droite", "Centre"]) {
+    await click(side);
+    await expect(page.getByRole("button", { name: side, exact: true })).toHaveAttribute("aria-pressed", "true");
+  }
   await click("Son ○");
   await click("Son ●");
   for (const ending of ["Garder la ligne", "Ramène-le en 1984"]) {
