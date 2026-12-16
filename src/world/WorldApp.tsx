@@ -278,6 +278,7 @@ export function WorldApp({ onSimple }: { onSimple?: (room?: string) => void } = 
           </span>
         </a>
         <nav aria-label={t("site.otherPages")}>
+          {onSimple && <a href={`${base}?mode=minuit&lang=${lang}`}>3615 MINUIT</a>}
           <LanguageSwitch />
           {onSimple ? (
             <button type="button" className="mode-switch" onClick={() => onSimple(room?.terminal)}>
