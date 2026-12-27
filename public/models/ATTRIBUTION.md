@@ -55,7 +55,11 @@ in black marble finish. The shape, the key legends and the outlines of the veins
 were drawn by looking at these photos ; no photograph is part of the file or of
 the site. Dimensions are estimated from an assumed 9-inch tube. The names and
 logos shown belong to their owners.
-License: none chosen yet.
+License: Creative Commons Attribution 4.0 International, for the 3D model.
+License URL: https://creativecommons.org/licenses/by/4.0/
+Credit to give: "Terminatel 255" by Musee Minitel (Sterenna),
+https://github.com/Sterenna-studio/minitel-musee, CC BY 4.0.
+The license and the credit are also recorded in the GLB (asset.copyright).
 
 Web asset: terminatel-255.glb, made by tools/prepare_terminatel.mjs (museum scale,
 one node per key, curved screen with planar UVs, vertex colours, no texture) then

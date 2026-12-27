@@ -60,13 +60,13 @@ const allEntries: ModelEntry[] = [
     profile: terminatelProfile,
     finish: terminatelFinish,
     onTable: true,
-    // Our own model : no licence chosen yet, the link explains how it was made.
+    // Our own model, published under CC BY 4.0 (decision of 2026-12-27).
     credit: {
       title: "Terminatel 255",
       author: "Musee Minitel (Sterenna)",
       source: "https://github.com/Sterenna-studio/minitel-musee",
-      license: "modele original",
-      licenseUrl: assetUrl("models/ATTRIBUTION.md"),
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
       changes: "dessine dans 3D Builds d'apres photos",
     },
   },

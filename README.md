@@ -245,10 +245,10 @@ Restent ouverts (détail et suivi dans [l'issue #30](https://github.com/Sterenna
 
 ## Crédits
 
-Terminatel 255 : modèle du musée, dessiné dans 3D Builds d'après photos.
+Terminatel 255 : modèle du musée (Sterenna), dessiné dans 3D Builds d'après photos,
+sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Autres modèles 3D sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
-adaptés :
+Autres modèles 3D sous la même licence, adaptés :
 - « Minitel 1982-France » par okotaru ;
 - « 1950's Retro Television » par Huuxloc ;
 - « Wood Drawer & Tables Set » par brandon_grey ;
