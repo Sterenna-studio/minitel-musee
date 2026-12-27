@@ -103,3 +103,23 @@ export const nfz300Profile: ModelProfile = {
     rear: { position: [0, 0.8, -0.848] },
   },
 };
+// The museum's own model of the Terminatel 255, designed in 3D Builds from the
+// reference photos (tools/prepare_terminatel.mjs) : the monitor, leaning back
+// 10.5 degrees, and its separate keyboard with the handset ; 1.72 units high,
+// 1.92 wide, 3.84 deep. The glass is already curved ; keys named Key_* with a
+// `key` extra.
+export const terminatelProfile: ModelProfile = {
+  ...genericProfile,
+  normalize: false,
+  screenFallback: { position: [0, 0.954, 0.676], size: [1.392, 1.028] },
+  // Bounds centre of Minitel_Screen in public/models/terminatel-255.glb.
+  screenCenter: [0, 0.954, 0.676],
+  // The screen is two thirds as high as the Minitel 1's : same share of the view at full zoom.
+  minDistance: 2,
+  anchors: {
+    top: { position: [0, 1.715, 0.4] },
+    left: { position: [-0.93, 0.9, 0.2] },
+    right: { position: [0.93, 0.9, 0.2] },
+    rear: { position: [0, 0.8, -1.046] },
+  },
+};

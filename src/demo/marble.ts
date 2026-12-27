@@ -1,5 +1,3 @@
-import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from "three";
-
 // Procedural black marble in the spirit of the Telic Alcatel Terminatel 255
 // (black base, sand-gold and grey veins). Drawn from a seeded generator : no
 // photograph is used, and the same seed always gives the same slab.
@@ -107,19 +105,7 @@ export function createMarbleCanvas(size = 1024, seed = 255): HTMLCanvasElement {
   return canvas;
 }
 
-let texture: CanvasTexture | undefined;
-/** Shared marble texture for 3D finishes, created once. */
-export function marbleTexture(): CanvasTexture {
-  if (!texture) {
-    texture = new CanvasTexture(createMarbleCanvas());
-    texture.colorSpace = SRGBColorSpace;
-    texture.wrapS = texture.wrapT = RepeatWrapping;
-    texture.anisotropy = 4;
-  }
-  return texture;
-}
-
-/** Same slab as a data URL, for the page background. */
+/** The slab as a data URL, for the page background. */
 export function marbleDataUrl(size = 768): string {
   return createMarbleCanvas(size).toDataURL("image/jpeg", 0.86);
 }

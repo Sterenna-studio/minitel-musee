@@ -176,11 +176,11 @@ Une entree peut ajouter une finition sans modifier le GLB. Le prop `finish` de
 `"key"` pour les touches du profil et `"body"` pour le reste. Elle est appelee
 sur des materiaux clones, jamais sur l'ecran. Il faut la declarer au niveau du
 module, car elle fait partie de la cle de memoisation. L'entree Terminatel 255
-s'en sert pour poser le marbre procedural sur la coque et assombrir les touches.
+s'en sert pour rendre son plastique un peu plus satine que les autres.
 
 Pour ajouter un modele :
 1. preparer une copie Web, avec par exemple un script Blender sur le modele de
-   `tools/prepare_television.py` ;
+   `tools/prepare_television.py`, ou Node comme `tools/prepare_terminatel.mjs` ;
 2. declarer un profil dans `src/minitel/profiles.ts` ;
 3. ajouter l'entree au catalogue, avec un credit complet ;
 4. completer `public/models/ATTRIBUTION.md` et `docs/ASSETS.md`.

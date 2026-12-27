@@ -21,6 +21,8 @@ export interface TerminalLayout {
   /** The terminal stands on the room's cabinet (not on a piece of furniture). */
   stand: boolean;
   framing: Framing;
+  /** Closest distance of the camera to the screen, when the model has its own. */
+  minDistance?: number;
   /** Centre of the screen, in room coordinates : every view aims at it. */
   target: Vec3;
   /** Pose of the terminal station. */
@@ -35,5 +37,5 @@ export function terminalLayout(entry: ModelEntry, piece: Furniture = defaultFurn
   const screen = cameraTarget(entry.profile);
   const target: Vec3 = [screen[0], screen[1] + lift, screen[2]];
   const offset = narrow ? framing.reset.narrow : framing.reset.wide;
-  return { lift, stand, framing, target, view: { position: viewPosition(target, offset), lookAt: target } };
+  return { lift, stand, framing, minDistance: entry.profile.minDistance, target, view: { position: viewPosition(target, offset), lookAt: target } };
 }

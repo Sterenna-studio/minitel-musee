@@ -1,9 +1,8 @@
 import { tFor } from "../i18n";
-import { Color, MeshStandardMaterial } from "three";
+import { MeshStandardMaterial } from "three";
 import type { MaterialFinish } from "../minitel/MinitelModel";
 import type { ModelProfile } from "../minitel/types";
-import { nfz300Profile, suppliedProfile, televisionProfile } from "../minitel/profiles";
-import { marbleTexture } from "./marble";
+import { nfz300Profile, suppliedProfile, televisionProfile, terminatelProfile } from "../minitel/profiles";
 import { assetUrl } from "../assets";
 
 export interface ModelCredit {
@@ -44,25 +43,10 @@ const okotaru: ModelCredit = {
   changes: "copie adaptee",
 };
 
-const charcoal = new Color("#3b3733");
-
-// Interpretation of the Telic Alcatel Terminatel 255 finish on the Minitel 1
-// geometry: black marble shell, charcoal keys. The shape stays a Minitel 1.
-const terminatelFinish: MaterialFinish = (_mesh, material, role) => {
-  if (!(material instanceof MeshStandardMaterial)) return;
-  if (role === "key") {
-    material.color.copy(charcoal);
-    material.roughness = 0.55;
-    return;
-  }
-  material.map = marbleTexture();
-  material.color.set("#ffffff");
-  // Matte plastic : the marble reads through soft highlights, not a varnish.
-  material.roughness = 0.68;
-  material.metalness = 0;
-  material.needsUpdate = true;
+// Satin plastic, as on the photos ; the marble and the legends are in the model.
+const terminatelFinish: MaterialFinish = (_mesh, material) => {
+  if (material instanceof MeshStandardMaterial) material.roughness = 0.6;
 };
-
 
 const allEntries: ModelEntry[] = [
   {
@@ -70,13 +54,21 @@ const allEntries: ModelEntry[] = [
     label: "Terminatel 255",
     series: "01 / SERIE LIMITEE",
     title: "Terminatel 255",
-    subtitle: "Finition marbre noir · interpretation",
+    subtitle: "Telic Alcatel · modele du musee",
     tagline: "TELIC ALCATEL / MARBRE NOIR",
-    file: assetUrl("models/minitel.glb"),
-    profile: suppliedProfile,
+    file: assetUrl("models/terminatel-255.glb"),
+    profile: terminatelProfile,
     finish: terminatelFinish,
     onTable: true,
-    credit: { ...okotaru, changes: "copie adaptee, finition marbre procedurale" },
+    // Our own model : no licence chosen yet, the link explains how it was made.
+    credit: {
+      title: "Terminatel 255",
+      author: "Musee Minitel (Sterenna)",
+      source: "https://github.com/Sterenna-studio/minitel-musee",
+      license: "modele original",
+      licenseUrl: assetUrl("models/ATTRIBUTION.md"),
+      changes: "dessine dans 3D Builds d'apres photos",
+    },
   },
   {
     id: "minitel-1",

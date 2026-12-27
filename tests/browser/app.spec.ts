@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { expectScreenCentered, scenePixels } from "./helpers";
 import { PerspectiveCamera, Vector3 } from "three";
 import { cameraTarget, framings, viewPosition } from "../../src/scene/framing";
-import { suppliedProfile } from "../../src/minitel/profiles";
+import { terminatelProfile } from "../../src/minitel/profiles";
 test("lecture Canvas apres changement de visibilite avec frame stable", async ({ page }) => {
   await page.goto("/");
   const alpha = await page.evaluate(async () => {
@@ -168,18 +168,24 @@ test("touche 3D, clavier physique, zoom et inspection", async ({
   // Default model : Terminatel 255, on its table ("desk" framing).
   const desk = framings.desk;
   const narrow = box.width / box.height < 1.2;
-  const target = cameraTarget(suppliedProfile);
+  const target = cameraTarget(terminatelProfile);
   camera.position.set(...viewPosition(target, narrow ? desk.front.narrow : desk.front.wide));
   camera.lookAt(...target);
   camera.updateMatrixWorld();
-  const projected = new Vector3(0.595, 0.275, 1.47).project(camera);
-  await page.mouse.click(
-    box.x + ((projected.x + 1) * box.width) / 2,
-    box.y + ((1 - projected.y) * box.height) / 2,
-  );
+  const press = async (...top: [number, number, number]) => {
+    const projected = new Vector3(...top).project(camera);
+    await page.mouse.click(
+      box.x + ((projected.x + 1) * box.width) / 2,
+      box.y + ((1 - projected.y) * box.height) / 2,
+    );
+  };
+  // Tops of the keys « Bis » (telephone : no effect), « 1 » and « Envoi » in
+  // public/models/terminatel-255.glb.
+  await press(0.732, 0.345, 2.072);
+  await press(0.605, 0.31, 2.32);
   // The key types its digit on the command line ; ENVOI sends it.
   await expect(page.locator(".terminal-title")).not.toContainText("CONNEXION");
-  await page.keyboard.press("Enter");
+  await press(0.246, 0.345, 2.072);
   await expect(page.locator(".terminal-title")).toContainText("CONNEXION");
   await page.keyboard.press("Enter");
   await expect(
@@ -197,7 +203,7 @@ test("touche 3D, clavier physique, zoom et inspection", async ({
   await page
     .getByRole("button", { name: "Inspecter le modele", exact: true })
     .click();
-  await expect(page.locator(".debug-panel")).toContainText("71 meshes");
+  await expect(page.locator(".debug-panel")).toContainText("78 meshes");
   for (const name of ["axes", "bounds", "wireframe", "names"])
     await page.getByLabel(name, { exact: true }).check();
   await page.getByLabel("Selection d'un mesh").selectOption("Minitel_Screen");

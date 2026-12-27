@@ -9,8 +9,8 @@ import { useOwned } from "./useOwned";
 import type { Vec3 } from "../../types";
 
 // The room of the Terminatel 255 (lot E) : the look of the simple version made
-// into a place. Black marble walls (same procedural marble as the terminal's
-// finish, another seed), polished black floor, brass rails, two brass sconces,
+// into a place. Black marble walls (same procedural marble as the
+// page background, another seed), polished black floor, brass rails, two brass sconces,
 // an engraved plate, and brass stanchions with a red rope, as for a piece of
 // a collection.
 

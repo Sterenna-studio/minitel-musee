@@ -220,7 +220,7 @@ fondu de 0,4 s mène à la salle.
 | `televiseur-1950` | Téléviseur 1950 (Huuxloc, CC BY 4.0) | 1950 | salon des années 50 | meuble télé en teck construit en code (`STAND_TOP`, 60 cm) |
 | `minitel-1` | Minitel 1 (okotaru, CC BY 4.0) | 1982 | bureau des années 80 | tables actuelles (brandon_grey, CC BY 4.0) |
 | `minitel-nfz-300` | Minitel 1 NFZ 300 (scan Velta-3D, CC0) | 1982 | salon familial du début des années 80 | tables actuelles |
-| `terminatel-255` | Terminatel 255 (finition marbre procédurale) | 198? | DA actuelle : marbre noir, laiton, lumière ambrée | tables actuelles |
+| `terminatel-255` | Terminatel 255 (modèle du musée depuis le 27 décembre 2026 ; avant, un Minitel 1 en marbre procédural) | 198? | DA actuelle : marbre noir, laiton, lumière ambrée | tables actuelles |
 
 - La salle `terminatel-255` reprend la scène actuelle **sans régression** : même terminal, mêmes réglages et même mobilier. Elle gagne des murs de marbre (`src/demo/marble.ts`) et une porte de sortie.
 - Le panneau 3615, les yeux et les réglages ne s'affichent qu'au poste `terminal` (décision du 7 octobre). Ailleurs, l'interface se réduit à la navigation et au bouton du son.
@@ -267,7 +267,7 @@ Mesuré le 7 octobre 2026 : `python tools/budget_glb.py`, qui écrit
 
 | Scène | Appels de rendu | Triangles du terminal* | Triangles du mobilier |
 | --- | --- | --- | --- |
-| Terminatel ou Minitel 1 sur table à tiroir | 73 | 25 397 | 3 148 |
+| Minitel 1 (et, jusqu'en décembre 2026, Terminatel) sur table à tiroir | 73 | 25 397 | 3 148 |
 | Minitel 1 au sol | 72 | 25 397 | — |
 | Téléviseur 1950 | 7 | 5 718 | — |
 
@@ -483,6 +483,9 @@ Reporté au lot B :
   | Salon 1950 | 42 appels, 13 k triangles | 31, 8 k |
   | Bureau 1982 | 103, 36 k | 94, 33 k |
   | Terminatel 255 | 88, 36 k | 81, 33 k |
+
+  Avec son propre modèle (27 décembre 2026), le Terminatel 255 passe à 95 appels et
+  65 k triangles à l'entrée, 88 et 62 k au terminal.
 
   Aucun fichier nouveau : les salles réutilisent les textures du couloir et la porte, déjà en cache.
 - **Tests** :
