@@ -349,7 +349,7 @@ export function WorldApp({ onSimple }: { onSimple?: (room?: string) => void } = 
               <RenderWhenReady key={view.place} onReady={onPlaceReady} />
             </Suspense>
             {atTerminal && layout ? (
-              <Camera command={command} framing={layout.framing} target={layout.target} />
+              <Camera command={command} framing={layout.framing} target={layout.target} minDistance={layout.minDistance} />
             ) : (
               <NavCamera view={view} parallax={!moving && !reducedMotion} />
             )}

@@ -120,7 +120,7 @@ l'entrebâillement :
 ### `terminatel-255` : la DA actuelle
 
 C'est la page d'aujourd'hui, mise en pièce.
-- **Murs** : marbre noir procédural (`src/demo/marble.ts`), avec la même graine que la finition du terminal.
+- **Murs** : marbre noir procédural (`src/demo/marble.ts`), avec une autre graine que le fond de la page.
 - **Mobilier** : tables actuelles. Plinthes et appliques en laiton.
 - **Lumière** : le preset actuel de `Lighting.tsx` (lumières chaudes et mates, lampe ambrée lointaine qui respire), à l'identique.
 - **Ambiance** : très sombre, feutrée, presque un écrin. Le terminal est le seul objet vraiment éclairé.

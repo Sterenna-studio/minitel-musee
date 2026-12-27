@@ -49,6 +49,20 @@ geometry compressed with meshopt.
 
 ---
 
+Terminatel 255, the museum's own model (Sterenna-studio, December 2026).
+Designed in 3D Builds from the reference photos of a Telic Alcatel Terminatel 255
+in black marble finish. The shape, the key legends and the outlines of the veins
+were drawn by looking at these photos ; no photograph is part of the file or of
+the site. Dimensions are estimated from an assumed 9-inch tube. The names and
+logos shown belong to their owners.
+License: none chosen yet.
+
+Web asset: terminatel-255.glb, made by tools/prepare_terminatel.mjs (museum scale,
+one node per key, curved screen with planar UVs, vertex colours, no texture) then
+tools/optimize_glb.mjs (meshopt geometry).
+
+---
+
 Wood Drawer & Tables Set by brandon_grey (https://sketchfab.com/brandondmc10).
 Source: https://sketchfab.com/3d-models/wood-drawer-tables-set-958db224ef514b2eabd69ac0a4e59ca0
 License: Creative Commons Attribution 4.0 International.

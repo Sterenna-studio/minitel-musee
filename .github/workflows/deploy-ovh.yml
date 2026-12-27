@@ -45,6 +45,7 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/models/minitel.glb
+          test -f dist/models/terminatel-255.glb
           test -f dist/models/ATTRIBUTION.md
           test -f dist/models/television-1950.glb
           test -f dist/models/monde/porte.glb

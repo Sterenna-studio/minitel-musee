@@ -20,12 +20,15 @@ export function Camera({
   command,
   framing,
   target,
+  minDistance = framing.minDistance,
   onCamera,
 }: {
   command: CameraCommand;
   framing: Framing;
   /** Centre of the terminal screen : every view aims at it. */
   target: Vec3;
+  /** Closest distance to the target, when the model has its own (ModelProfile). */
+  minDistance?: number;
   onCamera?: (position: Vec3) => void;
 }) {
   const ref = useRef<ComponentRef<typeof OrbitControls>>(null);
@@ -79,7 +82,7 @@ export function Camera({
     if (command.kind === "zoomIn" || command.kind === "zoomOut") {
       const vector = camera.position.clone().sub(controls.target);
       const distance = Math.max(
-        framing.minDistance,
+        minDistance,
         Math.min(
           framing.maxDistance,
           vector.length() * (command.kind === "zoomIn" ? 0.85 : 1.15),
@@ -93,7 +96,7 @@ export function Camera({
     }
     controls.update();
     invalidate();
-  }, [command, camera, invalidate, narrow, framing, tx, ty, tz, size.width, size.height, reducedMotion]);
+  }, [command, camera, invalidate, narrow, framing, minDistance, tx, ty, tz, size.width, size.height, reducedMotion]);
   useFrame(() => {
     const move = tween.current;
     if (!move) return;
@@ -115,7 +118,7 @@ export function Camera({
       enableDamping={false}
       enableRotate={!locked}
       enableZoom={!locked}
-      minDistance={locked || moving ? FOCUS_MIN_DISTANCE : framing.minDistance}
+      minDistance={locked || moving ? FOCUS_MIN_DISTANCE : minDistance}
       maxDistance={framing.maxDistance}
       minPolarAngle={0.32}
       maxPolarAngle={Math.PI / 2 - 0.03}

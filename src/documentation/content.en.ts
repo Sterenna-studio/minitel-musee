@@ -26,7 +26,7 @@ export const contentEn: DocContent = {
       kicker: "Telic Alcatel · limited black marble series",
       intro: [
         "A Telic Alcatel Videotex terminal, in a black marble finish veined with gold and grey. The reference photos show a cathode-ray screen in its own case, with a separate keyboard. A telephone handset rests on that keyboard.",
-        "In the 3D terminal, this finish is interpreted on the Minitel 1 geometry: procedural marble on the case, charcoal keys. The shape remains the Minitel 1's: no 3D model of the Terminatel is available.",
+        "The 3D terminal is the museum's own model, designed from these photos: tilted screen, keyboard with its 74 labelled keys, handset, marble veins traced one by one. The letters, the digits and the Videotex keys respond to clicks; the telephone keys are there for the look.",
       ],
       facts: [
         { label: "Markings", value: "TERMINATEL 255 (front), TELIC ALCATEL (keyboard and case)" },
@@ -35,12 +35,14 @@ export const contentEn: DocContent = {
         { label: "Connections", value: "cables at the back, blue box" },
       ],
       asset: [
-        ...minitelAsset.slice(0, 3),
-        { label: "3D finish", value: "matte procedural marble (src/demo/marble.ts), no photograph used" },
+        { label: "File", value: "models/terminatel-255.glb · 0.44 MB (meshopt)" },
+        { label: "Geometry", value: "78 meshes · 54,742 triangles, estimated size" },
+        { label: "Textures", value: "none: colours, veins and legends are part of the geometry" },
+        { label: "Source model", value: "designed by the museum in 3D Builds; no photograph in the file" },
+        { label: "Preparation", value: "tools/prepare_terminatel.mjs: scale, separate keys, screen, colours" },
         minitelAsset[5],
-        minitelAsset[3],
       ],
-      note: "No public source was found on this model (search of 6 October 2026). This information comes only from the reference photos and remains to be confirmed.",
+      note: "No public source was found on this model (search of 6 October 2026). This information comes only from the reference photos and remains to be confirmed. The dimensions are derived from an assumed 9-inch tube, giving a width of 24 cm; the left side of the screen, absent from the photos, is left black, and the cables are not shown.",
     },
     {
       id: "minitel-1",

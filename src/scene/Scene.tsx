@@ -111,6 +111,7 @@ export function Scene({
           command={command}
           framing={framings[table?.file ? "desk" : "floor"]}
           target={cameraTarget(props.profile ?? genericProfile)}
+          minDistance={props.profile?.minDistance}
           onCamera={onCamera}
         />
         <ContextMonitor onError={onError} />

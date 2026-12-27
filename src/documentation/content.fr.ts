@@ -25,7 +25,7 @@ export const contentFr: DocContent = {
       kicker: "Telic Alcatel · serie limitee noir marbre",
       intro: [
         "Terminal Videotex de marque Telic Alcatel, dans une finition noir marbre veine d'or et de gris. Les photos de reference montrent un ecran cathodique dans sa propre coque, avec un clavier independant. Un combine telephonique est pose sur ce clavier.",
-        "Dans le terminal 3D, cette finition est interpretee sur la geometrie du Minitel 1 : marbre procedural sur la coque, touches anthracite. La forme reste celle du Minitel 1 : aucun modele 3D du Terminatel n'est disponible.",
+        "Le terminal 3D est un modele du musee, dessine d'apres ces photos : ecran incline, clavier de 74 touches avec leurs legendes, combine, marbrures relevees une a une. Les lettres, les chiffres et les touches Videotex repondent au clic ; celles du telephone sont la pour la forme.",
       ],
       facts: [
         { label: "Marquages", value: "TERMINATEL 255 (face avant), TELIC ALCATEL (clavier et coque)" },
@@ -34,12 +34,14 @@ export const contentFr: DocContent = {
         { label: "Connectique", value: "cables a l'arriere, boitier bleu" },
       ],
       asset: [
-        ...minitelAsset.slice(0, 3),
-        { label: "Finition 3D", value: "marbre procedural mat (src/demo/marble.ts), aucune photo utilisee" },
+        { label: "Fichier", value: "models/terminatel-255.glb · 0,44 Mo (meshopt)" },
+        { label: "Geometrie", value: "78 meshes · 54 742 triangles, taille estimee" },
+        { label: "Textures", value: "aucune : couleurs, marbrures et legendes sont dans la geometrie" },
+        { label: "Modele source", value: "dessine par le musee dans 3D Builds ; aucune photo dans le fichier" },
+        { label: "Preparation", value: "tools/prepare_terminatel.mjs : echelle, touches separees, ecran, couleurs" },
         minitelAsset[5],
-        minitelAsset[3],
       ],
-      note: "Aucune source publique n'a ete trouvee sur ce modele (recherche du 6 octobre 2026). Ces informations viennent uniquement des photos de reference et restent a confirmer.",
+      note: "Aucune source publique n'a ete trouvee sur ce modele (recherche du 6 octobre 2026). Ces informations viennent uniquement des photos de reference et restent a confirmer. Les dimensions sont deduites d'un tube suppose de 9 pouces, soit 24 cm de large ; le cote gauche de l'ecran, absent des photos, est laisse noir, et les cables ne sont pas representes.",
     },
     {
       id: "minitel-1",

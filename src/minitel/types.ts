@@ -31,6 +31,11 @@ export interface ModelProfile {
    * cathodique. Toujours actif, independamment des effets CRT.
    */
   screenBulge?: number;
+  /**
+   * Closest distance of the camera to the screen, when the one of the framing
+   * (src/scene/framing.ts) stops too far for a small screen.
+   */
+  minDistance?: number;
   anchors: Record<string, Anchor>;
   keys: Record<string, string>;
 }

@@ -30,10 +30,29 @@ Les polices IBM Plex Sans et Mono (paquets `@fontsource`) sont sous licence
 SIL OFL 1.1 ; leurs licences sont copiées dans `public/licenses/`. Le GLB d'origine (`sources/06_MODEL/`) et ses textures sont présents
 localement mais pas versionnés.
 
-Ce modèle sert deux entrées : « Minitel 1 », avec ses textures d'origine, et
-« Terminatel 255 », une finition marbre noir appliquée au rendu. La géométrie
-reste celle d'un Minitel 1 : c'est une interprétation de la finition, pas une
-reproduction du Terminatel.
+Ce modèle sert l'entrée « Minitel 1 ». Jusqu'au 27 décembre 2026, il servait aussi
+de base au Terminatel 255, sous une finition marbre appliquée au rendu.
+
+### Terminatel 255 (modèle du musée)
+
+| Champ | Valeur |
+| --- | --- |
+| Titre | Terminatel 255 |
+| Auteur | Sterenna-studio : modèle dessiné dans 3D Builds (décembre 2026), d'après les photos de référence |
+| Source | locale, `sources/06_MODEL/terminatel-255/` : `project/` (pièces du modèle) et `built.json` (maillages assemblés) |
+| Licence | **aucune choisie à ce jour** ; crédit affiché « modele original » |
+| Fichier | `public/models/terminatel-255.glb` (0,44 Mo ; 78 meshes, 54 742 triangles, aucune texture) |
+| Préparation | `tools/prepare_terminatel.mjs` : échelle du musée, un nœud `Key_*` par touche avec son extra `key`, écran `Minitel_Screen` bombé avec UV planes, couleurs dans les sommets ; puis `tools/optimize_glb.mjs` |
+
+Ce qui est supposé : les dimensions (tube de 9 pouces, d'où 240 mm de large pour le
+clavier, plausible entre 228 et 258) et l'arrière-plan des pièces cachées. Le côté
+gauche de l'écran n'est sur aucune photo : il reste noir. Les câbles et le boîtier
+bleu ne sont pas représentés. Les noirs sont éclaircis et refroidis à la
+préparation, sinon la coque disparaît dans la lumière basse du musée.
+
+Touches : les lettres, chiffres, signes, l'espace et les neuf touches de fonction
+Vidéotex agissent ; Entrée vaut Envoi. Celles du téléphone (Bis, Mem, volume,
+secret…), Esc, Ctrl, Fnct, les majuscules et les flèches n'ont pas d'effet.
 
 ### 1950's Retro Television
 
@@ -67,9 +86,9 @@ Les photos de `docs/Minitel Telic Alactel Terminatel 255 …/` proviennent d'une
 annonce eBay (noms `s-l500` / `s-l1600`). Leurs droits appartiennent au
 vendeur : elles servent de référence locale et **ne sont ni versionnées ni
 publiées**, car `.gitignore` les exclut. Seuls le README et l'inventaire CSV du
-dossier sont versionnés. Les deux marbres, celui de la page et celui du modèle,
-sont générés par `src/demo/marble.ts` à partir d'une graine. Aucune photo
-n'entre dans le rendu.
+dossier sont versionnés. Le marbre de la page et des murs de la salle est généré
+par `src/demo/marble.ts` à partir d'une graine. Sur le terminal, les contours des
+marbrures sont tracés d'après les photos. Aucune photo n'entre dans le rendu.
 
 ## Modèles écartés
 
@@ -214,7 +233,7 @@ télécharger ni licence à créditer (`src/world/three/rooms/`) :
 - meubles, cadres, fenêtres, horloges, plantes et cordons faits de boîtes, cylindres, tours et tubes fusionnés (une géométrie par matériau) ;
 - matières du salon reprises des textures Poly Haven du couloir (CC0, déjà servies) : lambris, papier peint, parquet à chevrons. Leurs copies ne changent que la répétition, l'image GPU est partagée ;
 - tapis, tableau abstrait, ciel des fenêtres, calendrier d'octobre 1982, tableau de liège, moquette, dalles de plafond, cadrans et plaque gravée dessinés sur canvas (`textures.ts`), sans personne réelle ni marque imitée ;
-- marbre de la salle du Terminatel : le marbre procédural de la finition (`src/demo/marble.ts`).
+- marbre de la salle du Terminatel : le marbre procédural de la page (`src/demo/marble.ts`).
 
 Des modèles CC0 (Poly Haven) pourront remplacer les meubles plus tard, en passant
 par la chaîne ci-dessous.
