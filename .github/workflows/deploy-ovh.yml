@@ -42,6 +42,8 @@ jobs:
         run: npm run build:ovh
 
       - name: Validate build
+        # Attention : « ! commande » n'arrete jamais le script (bash -e l'ignore).
+        # Un controle qui doit bloquer s'ecrit « if ... ; then exit 1 ; fi ».
         run: |
           test -f dist/index.html
           test -f dist/models/minitel.glb
@@ -58,12 +60,29 @@ jobs:
           test -f dist/parcours/index.html
           # Mode 3D+ : le monde est un chunk à part, chargé à la demande.
           ls dist/assets/WorldApp-*.js
-          ! grep -q 'WorldApp-' dist/index.html
+          if grep -q 'WorldApp-' dist/index.html; then
+            echo "::error::Le monde 3D+ est charge des l'accueil (WorldApp dans index.html)."
+            exit 1
+          fi
           # Transcodeur Basis : sans lui, les textures KTX2 des modeles ne se chargent pas.
           ls dist/basis/*/basis_transcoder.js
           ls dist/basis/*/basis_transcoder.wasm
           # Les photos de reference (annonce eBay) ne doivent jamais etre publiees.
-          ! find dist -iname '*.webp' | grep -q .
+          # Seuls .webp attendus : les deux fonds de Paris du 3615 MINUIT.
+          inattendus=$(find dist -iname '*.webp' ! -name 'paris-aube-*.webp' ! -name 'paris-nuit-*.webp')
+          if [ -n "$inattendus" ]; then
+            echo "::error::Image .webp inattendue dans le build :" $inattendus
+            exit 1
+          fi
+          # Et par contenu, quels que soient le nom et le format (.jpg, .png...).
+          empreintes=$(find "docs/Minitel Telic"* -type f \( -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -exec sha256sum {} + | cut -c1-64 | sort -u)
+          if [ -n "$empreintes" ]; then
+            photos=$(find dist -type f -exec sha256sum {} + | grep -F "$empreintes" || true)
+            if [ -n "$photos" ]; then
+              echo "::error::Photo de reference dans le build : $photos"
+              exit 1
+            fi
+          fi
           grep -q '/minitel/assets/' dist/index.html
           echo "build /minitel/ : OK"
 
