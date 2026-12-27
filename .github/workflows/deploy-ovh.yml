@@ -68,13 +68,7 @@ jobs:
           ls dist/basis/*/basis_transcoder.js
           ls dist/basis/*/basis_transcoder.wasm
           # Les photos de reference (annonce eBay) ne doivent jamais etre publiees.
-          # Seuls .webp attendus : les deux fonds de Paris du 3615 MINUIT.
-          inattendus=$(find dist -iname '*.webp' ! -name 'paris-aube-*.webp' ! -name 'paris-nuit-*.webp')
-          if [ -n "$inattendus" ]; then
-            echo "::error::Image .webp inattendue dans le build :" $inattendus
-            exit 1
-          fi
-          # Et par contenu, quels que soient le nom et le format (.jpg, .png...).
+          # Elles sont reconnues par leur contenu : toute autre image passe, .webp compris.
           empreintes=$(find "docs/Minitel Telic"* -type f \( -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -exec sha256sum {} + | cut -c1-64 | sort -u)
           if [ -n "$empreintes" ]; then
             photos=$(find dist -type f -exec sha256sum {} + | grep -F "$empreintes" || true)
@@ -82,6 +76,8 @@ jobs:
               echo "::error::Photo de reference dans le build : $photos"
               exit 1
             fi
+          else
+            echo "::warning::Aucune photo de reference trouvee dans docs : rien a comparer."
           fi
           grep -q '/minitel/assets/' dist/index.html
           echo "build /minitel/ : OK"

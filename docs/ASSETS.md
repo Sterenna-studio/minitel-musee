@@ -40,7 +40,7 @@ de base au Terminatel 255, sous une finition marbre appliquée au rendu.
 | Titre | Terminatel 255 |
 | Auteur | Sterenna-studio : modèle dessiné dans 3D Builds (décembre 2026), d'après les photos de référence |
 | Source | locale, `sources/06_MODEL/terminatel-255/` : `project/` (pièces du modèle) et `built.json` (maillages assemblés) |
-| Licence | **aucune choisie à ce jour** ; crédit affiché « modele original » |
+| Licence | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) pour le modèle 3D (décision du 27 décembre 2026) ; inscrite aussi dans le GLB (`asset.copyright`). Les noms et logos restent à leurs propriétaires |
 | Fichier | `public/models/terminatel-255.glb` (0,44 Mo ; 78 meshes, 54 742 triangles, aucune texture) |
 | Préparation | `tools/prepare_terminatel.mjs` : échelle du musée, un nœud `Key_*` par touche avec son extra `key`, écran `Minitel_Screen` bombé avec UV planes, couleurs dans les sommets ; puis `tools/optimize_glb.mjs` |
 

@@ -314,7 +314,10 @@ count.combine = meshNode("Combine", inDeck(["clavier.combine", "clavier.veines_o
   count.nombre = keys.length;
 }
 
-document.getRoot().getAsset().generator = "minitel-musee tools/prepare_terminatel.mjs";
+const asset = document.getRoot().getAsset();
+asset.generator = "minitel-musee tools/prepare_terminatel.mjs";
+asset.copyright =
+  "Terminatel 255 by Musee Minitel (Sterenna), https://github.com/Sterenna-studio/minitel-musee, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)";
 await new NodeIO().write(output, document);
 
 // --- Mesures, pour src/minitel/profiles.ts --------------------------------------
